@@ -23,7 +23,7 @@
 }
 
 .eyebrow {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 0.73rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -65,7 +65,7 @@ h1 {
 }
 
 .search-icon {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 1.5rem;
   line-height: 1;
 }
@@ -109,7 +109,7 @@ h2 {
 
 .back-link,
 .support-link {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-weight: 700;
   text-decoration: none;
 }
@@ -142,7 +142,7 @@ h2 {
 }
 
 .card-number {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 0.75rem;
   font-weight: 800;
 }

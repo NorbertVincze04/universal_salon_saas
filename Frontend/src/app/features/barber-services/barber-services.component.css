@@ -9,7 +9,7 @@
   font-family: var(--tenant-font, inherit);
 }
 .eyebrow {
-  color: var(--tenant-primary, #1f5e4a);
+  color: var(--tenant-primary-text);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -66,7 +66,7 @@ header > p:last-child {
 }
 
 .service-price {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 1.5rem;
   font-weight: 700;
   margin: 0;

@@ -56,7 +56,7 @@
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  color: var(--tenant-primary, var(--theme-success, #16a34a));
+  color: var(--tenant-primary-text);
   background: color-mix(
     in srgb,
     var(--tenant-primary, var(--theme-success, #16a34a)) 12%,

@@ -14,7 +14,7 @@
 .eyebrow,
 .section-kicker {
   margin: 0 0 0.35rem;
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -188,7 +188,7 @@ h1 {
   height: 1.7rem;
   border-radius: 50%;
   background: color-mix(in srgb, var(--tenant-primary) 15%, transparent);
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 0.8rem;
   font-weight: 800;
 }
@@ -210,7 +210,7 @@ h1 {
 }
 
 .appointment-count {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 1.1rem;
 }
 
@@ -305,7 +305,7 @@ td .role-chip {
 td .role-chip.is-barber {
   border-color: color-mix(in srgb, var(--tenant-primary) 40%, transparent);
   background: color-mix(in srgb, var(--tenant-primary) 12%, transparent);
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
 }
 
 .user-cell {
@@ -324,7 +324,7 @@ td .user-avatar {
   border-radius: 50%;
   background: color-mix(in srgb, var(--tenant-primary) 16%, var(--theme-surface-alt));
   border: 1px solid color-mix(in srgb, var(--tenant-primary) 30%, transparent);
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -380,7 +380,7 @@ td .user-avatar {
   border: 1px solid var(--tenant-primary);
   border-radius: 6px;
   background: transparent;
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   cursor: pointer;
   font: inherit;
   font-weight: 700;

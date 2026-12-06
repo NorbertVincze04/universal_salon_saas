@@ -76,7 +76,7 @@
 .btn-secondary {
   background-color: transparent;
   border: 1.5px solid var(--tenant-primary, #111827);
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -110,7 +110,7 @@
 
 .btn-ghost {
   background-color: transparent;
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   border-color: transparent;
 }
 
@@ -130,7 +130,7 @@
 
 .btn-outline:hover:not(:disabled) {
   border-color: var(--tenant-primary, #111827);
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   background-color: color-mix(
     in srgb,
     var(--tenant-primary, #111827) 8%,
@@ -140,7 +140,7 @@
 
 .btn-link {
   background-color: transparent;
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   border-color: transparent;
   padding: 0;
   text-decoration: underline;

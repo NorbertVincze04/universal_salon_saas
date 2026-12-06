@@ -16,6 +16,6 @@
 }
 
 h1 {
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   letter-spacing: -0.02em;
 }

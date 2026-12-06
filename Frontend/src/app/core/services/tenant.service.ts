@@ -16,6 +16,11 @@ import {
 } from '../models/tenant.model';
 import { environment } from '../../../environments/environment';
 
+// The least contrasting surface of each theme (--theme-surface-alt in
+// styles.css). Brand text that is readable on these is readable everywhere.
+const LIGHT_THEME_SURFACE = '#f1f5f9';
+const DARK_THEME_SURFACE = '#1a2234';
+
 // Tenant-agnostic fallback key: lets the pre-bootstrap inline script in
 // index.html (and first-time visitors without a tenant-scoped choice yet)
 // restore the user's last explicit theme choice before the tenant loads.
@@ -123,6 +128,38 @@ export class TenantService {
       this.getContrastColor(secondary),
     );
 
+    // Brand colors used as *text* must stay readable: a light brand color
+    // (gold, pastel) is too faint on white, a dark one too faint on the dark
+    // theme. These are the brand colors nudged just enough to reach WCAG AA
+    // (4.5:1) against each theme's surfaces; styles.css picks the right pair
+    // per theme as --tenant-primary-text / --tenant-secondary-text.
+    root.style.setProperty(
+      '--tenant-primary-text-light',
+      this.readableTextColor(primary, LIGHT_THEME_SURFACE, '#000000'),
+    );
+    root.style.setProperty(
+      '--tenant-primary-text-dark',
+      this.readableTextColor(primary, DARK_THEME_SURFACE, '#ffffff'),
+    );
+    root.style.setProperty(
+      '--tenant-secondary-text-light',
+      this.readableTextColor(secondary, LIGHT_THEME_SURFACE, '#000000'),
+    );
+    root.style.setProperty(
+      '--tenant-secondary-text-dark',
+      this.readableTextColor(secondary, DARK_THEME_SURFACE, '#ffffff'),
+    );
+    // Large display text (hero titles, prices) only needs 3:1, so it can keep
+    // more of the original brand color.
+    root.style.setProperty(
+      '--tenant-primary-display-light',
+      this.readableTextColor(primary, LIGHT_THEME_SURFACE, '#000000', 3),
+    );
+    root.style.setProperty(
+      '--tenant-primary-display-dark',
+      this.readableTextColor(primary, DARK_THEME_SURFACE, '#ffffff', 3),
+    );
+
     if (config.fontFamily) {
       root.style.setProperty(
         '--tenant-font',
@@ -135,6 +172,63 @@ export class TenantService {
         `'${config.fontFamilySecondary}', Georgia, serif`,
       );
     }
+  }
+
+  // Mixes `color` toward `towards` (black or white) in small steps until it
+  // reaches `minRatio` contrast against `background` (4.5:1 = WCAG AA body
+  // text, 3:1 = large text). Returns the original color when already readable.
+  private readableTextColor(
+    color: string,
+    background: string,
+    towards: string,
+    minRatio = 4.5,
+  ): string {
+    const base = this.parseHex(color);
+    const bg = this.parseHex(background);
+    const target = this.parseHex(towards);
+    if (!base || !bg || !target) return color;
+
+    const bgLuminance = this.relativeLuminance(bg);
+    for (let step = 0; step <= 20; step++) {
+      const t = step / 20;
+      const mixed = base.map((channel, i) =>
+        Math.round(channel + (target[i] - channel) * t),
+      ) as [number, number, number];
+      const l1 = this.relativeLuminance(mixed);
+      const ratio =
+        (Math.max(l1, bgLuminance) + 0.05) / (Math.min(l1, bgLuminance) + 0.05);
+      if (ratio >= minRatio) {
+        return step === 0
+          ? color
+          : '#' + mixed.map((c) => c.toString(16).padStart(2, '0')).join('');
+      }
+    }
+    return towards;
+  }
+
+  private parseHex(hexColor: string): [number, number, number] | null {
+    let hex = hexColor.replace('#', '').trim();
+    if (hex.length === 3) {
+      hex = hex
+        .split('')
+        .map((c) => c + c)
+        .join('');
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(hex)) return null;
+    return [
+      parseInt(hex.substring(0, 2), 16),
+      parseInt(hex.substring(2, 4), 16),
+      parseInt(hex.substring(4, 6), 16),
+    ];
+  }
+
+  // WCAG relative luminance of an sRGB color.
+  private relativeLuminance([r, g, b]: [number, number, number]): number {
+    const [lr, lg, lb] = [r, g, b].map((c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
   }
 
   private getContrastColor(hexColor?: string): string {

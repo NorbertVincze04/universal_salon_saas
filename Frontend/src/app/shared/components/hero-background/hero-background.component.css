@@ -76,7 +76,7 @@
     var(--theme-surface) 86%,
     var(--tenant-primary)
   );
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 0.82rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -115,7 +115,7 @@ h1 {
     var(--theme-surface) 84%,
     var(--tenant-primary)
   );
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   border: 1px solid
     color-mix(in srgb, var(--tenant-primary) 28%, var(--theme-surface));
 }

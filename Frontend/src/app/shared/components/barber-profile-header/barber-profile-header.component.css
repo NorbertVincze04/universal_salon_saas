@@ -18,7 +18,7 @@
 }
 
 .eyebrow {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.72rem;

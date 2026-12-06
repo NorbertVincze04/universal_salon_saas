@@ -9,7 +9,7 @@
   font-family: var(--tenant-font, inherit);
 }
 .eyebrow {
-  color: var(--tenant-primary, #1f5e4a);
+  color: var(--tenant-primary-text);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -30,7 +30,7 @@ h2 {
 .service-summary div {
   display: flex;
   gap: 1.5rem;
-  color: var(--tenant-primary, #1f5e4a);
+  color: var(--tenant-primary-text);
   font-weight: 700;
 }
 .barbers-page section {
@@ -88,7 +88,7 @@ h2 {
 
 .barber-rating {
   margin: 0 0 0.25rem;
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-weight: 600;
   font-size: 0.9rem;
 }

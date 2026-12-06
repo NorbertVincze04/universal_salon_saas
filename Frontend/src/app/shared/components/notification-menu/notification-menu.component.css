@@ -28,7 +28,7 @@
     var(--tenant-primary, #111827) 10%,
     transparent
   );
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
 }
 
 .notification-badge {
@@ -77,7 +77,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   cursor: pointer;
   font-family: inherit;
   font-size: 0.75rem;

@@ -75,7 +75,7 @@
     var(--tenant-primary) 15%,
     var(--theme-surface-alt)
   );
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -153,9 +153,20 @@
   margin-bottom: 1rem;
 }
 
-/* On wide screens show exactly three whole cards per view, so the carousel
-   never cuts a card in half at the edge; the rest scroll in. */
-@media (min-width: 1024px) {
+/* Show whole cards only, so the carousel never cuts one in half at the edge;
+   the rest scroll in. Sized by the space this list actually has (it is used
+   both full-width on the home page and in the narrow barber profile column). */
+:host {
+  container-type: inline-size;
+}
+
+@container (min-width: 600px) {
+  .review-card {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@container (min-width: 960px) {
   .review-card {
     flex-basis: calc((100% - 3rem) / 3);
   }

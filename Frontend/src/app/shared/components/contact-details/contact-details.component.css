@@ -37,7 +37,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
 }
 
 .contact-title {
@@ -62,7 +62,7 @@
   overflow-wrap: anywhere;
   margin: 0.35rem 0;
   font-weight: 600;
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
@@ -126,7 +126,7 @@
 
 .social a:hover {
   border-color: var(--tenant-primary);
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
 }
 
 .contact-cta-wrapper {

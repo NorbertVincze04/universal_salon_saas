@@ -18,7 +18,7 @@
 
 .section-kicker {
   margin: 0 0 0.25rem;
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;

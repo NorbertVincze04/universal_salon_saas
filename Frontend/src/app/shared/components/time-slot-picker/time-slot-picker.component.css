@@ -32,7 +32,7 @@ legend {
 
 .slots button:hover {
   border-color: var(--tenant-primary);
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
 }
 
 .slots button.selected {

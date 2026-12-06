@@ -28,7 +28,7 @@
 }
 
 .powered-by-link {
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   font-weight: 600;
   text-decoration: none;
 }
@@ -60,7 +60,7 @@
 }
 
 .social-btn:hover {
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   background-color: color-mix(
     in srgb,
     var(--tenant-primary, #111827) 10%,
@@ -69,13 +69,13 @@
 }
 
 .report-bug-btn {
-  color: var(--tenant-secondary, var(--theme-muted));
+  color: var(--tenant-secondary-text, var(--theme-muted));
 }
 
 .help-btn {
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   text-decoration: none;
   padding: 0.5rem 1rem;
   border-radius: 4px;
@@ -93,7 +93,7 @@
 }
 
 .powered-by-link {
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   text-decoration: none;
   font-weight: 600;
 }

@@ -8,7 +8,7 @@
 }
 /* Barber avatar/name/phone block now lives in app-barber-profile-header. */
 .eyebrow {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.72rem;
@@ -131,7 +131,7 @@ select option {
 }
 
 .guest-booking-disabled a {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-weight: 700;
 }
 

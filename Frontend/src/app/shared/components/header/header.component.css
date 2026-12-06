@@ -42,7 +42,7 @@
 .logo-text {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   letter-spacing: -0.02em;
 }
 
@@ -85,14 +85,14 @@
 }
 
 .nav-link:hover {
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
 }
 
 .admin-link {
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--tenant-primary, #111827);
   border-radius: 6px;
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   font-weight: 700;
 }
 
@@ -121,7 +121,7 @@
 }
 
 .icon-btn:hover {
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   background-color: color-mix(
     in srgb,
     var(--tenant-primary, #111827) 10%,
@@ -150,7 +150,7 @@
   height: 36px;
   border: 2px solid var(--theme-border);
   border-radius: 50%;
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
   background: color-mix(
     in srgb,
     var(--tenant-primary, #111827) 10%,
@@ -238,7 +238,7 @@
     var(--tenant-primary, #111827) 9%,
     transparent
   );
-  color: var(--tenant-primary, #111827);
+  color: var(--tenant-primary-text);
 }
 
 .profile-dropdown svg {

@@ -31,6 +31,19 @@
   --tenant-secondary: #374151;
   --tenant-primary-contrast: #ffffff;
   --tenant-secondary-contrast: #ffffff;
+
+  /* Brand color for text, adjusted per theme for readability (computed by
+     TenantService). Use these instead of --tenant-primary for `color:`. */
+  --tenant-primary-text: var(--tenant-primary-text-light, var(--tenant-primary));
+  --tenant-secondary-text: var(
+    --tenant-secondary-text-light,
+    var(--tenant-secondary)
+  );
+  /* Same idea for large display text (hero titles, prices): 3:1 is enough. */
+  --tenant-primary-display: var(
+    --tenant-primary-display-light,
+    var(--tenant-primary-text)
+  );
 }
 
 html {
@@ -64,6 +77,15 @@ html[data-theme="dark"] {
     0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.35);
   --theme-overlay: rgba(11, 15, 25, 0.88);
   --theme-overlay-soft: rgba(11, 15, 25, 0.4);
+  --tenant-primary-text: var(--tenant-primary-text-dark, var(--tenant-primary));
+  --tenant-secondary-text: var(
+    --tenant-secondary-text-dark,
+    var(--tenant-secondary)
+  );
+  --tenant-primary-display: var(
+    --tenant-primary-display-dark,
+    var(--tenant-primary-text)
+  );
   color-scheme: dark;
 }
 

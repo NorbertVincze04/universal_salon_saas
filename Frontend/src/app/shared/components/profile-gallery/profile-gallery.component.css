@@ -25,14 +25,14 @@
     var(--tenant-secondary) 22%,
     var(--theme-surface)
   );
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-text);
   font-size: 0.82rem;
   font-weight: 700;
   margin-bottom: 1rem;
 }
 
 h1 {
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-display);
   font-family: var(--tenant-font-secondary), Georgia, serif;
   font-size: clamp(2.1rem, 5.5vw, 4.2rem);
   line-height: 1.05;
@@ -60,7 +60,7 @@ h1 {
 .empty-gallery-title {
   margin: 2.8rem auto 3rem;
   text-align: center;
-  color: var(--tenant-primary);
+  color: var(--tenant-primary-display);
   font-family: var(--tenant-font-secondary), Georgia, serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.05;
