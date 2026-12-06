@@ -23,6 +23,21 @@ export class ReviewsListComponent {
     'No reviews yet. Be the first to share your experience!';
   @Input() showWriteAction = true;
 
+  // "2026-12-04" -> "Dec 4, 2026". Falls back to the raw value if unparsable.
+  protected formatDate(value: string): string {
+    const dayOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
+    const date = new Date(dayOnly ? `${value}T00:00:00Z` : value);
+    if (Number.isNaN(date.getTime())) {
+      return value;
+    }
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      ...(dayOnly ? { timeZone: 'UTC' } : {}),
+    });
+  }
+
   // Fired when the visitor clicks "Write First Review" in the empty state.
   // The parent listens to this to open the review form modal.
   @Output() writeReview = new EventEmitter<void>();

@@ -4,6 +4,7 @@ import {
   ActionButtonComponent,
   ActionConfig,
 } from '../../../shared/components/action-button/action-button.component';
+import { AuthShellComponent } from '../../../shared/components/auth-shell/auth-shell.component';
 import { AuthService } from '../../services/auth.service';
 import {
   FormGroup,
@@ -18,6 +19,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-sign-in',
   standalone: true,
   imports: [
+    AuthShellComponent,
     ActionButtonComponent,
     ReactiveFormsModule,
     CommonModule,

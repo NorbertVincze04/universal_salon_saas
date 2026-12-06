@@ -28,6 +28,16 @@ export class ProfileGalleryComponent {
     return item.name;
   }
 
+  // "Andrei Muresan" -> "AM"; used when a barber has no profile photo.
+  protected initials(name: string | undefined): string {
+    const parts = (name || '?').trim().split(/\s+/).filter(Boolean);
+    const letters =
+      parts.length > 1
+        ? parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
+        : (parts[0] || '?').charAt(0);
+    return letters.toUpperCase();
+  }
+
   protected onProfileClick(profile: TenantProfileGalleryItem): void {
     void this.router.navigate(['/book', slugify(profile.name)]);
   }

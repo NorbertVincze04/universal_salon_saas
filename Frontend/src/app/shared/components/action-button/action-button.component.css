@@ -56,7 +56,8 @@
 /* Variants */
 .btn-primary {
   background-color: var(--tenant-primary, #111827);
-  color: #ffffff;
+  /* Dark or light text, whichever reads best on the salon color. */
+  color: var(--tenant-primary-contrast, #ffffff);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
@@ -91,13 +92,18 @@
   transform: translateY(0);
 }
 
+/* Quiet by default so destructive actions do not dominate the page;
+   turns solid on hover to confirm intent. */
 .btn-danger {
-  background-color: var(--theme-danger, #dc2626);
-  color: #ffffff;
+  background-color: color-mix(in srgb, var(--theme-danger, #dc2626) 10%, transparent);
+  border-color: color-mix(in srgb, var(--theme-danger, #dc2626) 45%, transparent);
+  color: var(--theme-danger, #dc2626);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--theme-danger, #dc2626) 88%, #000);
+  background-color: var(--theme-danger, #dc2626);
+  border-color: var(--theme-danger, #dc2626);
+  color: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
 }

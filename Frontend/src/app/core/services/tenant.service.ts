@@ -7,6 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Observable, catchError, map, tap } from 'rxjs';
 import {
   TenantConfig,
@@ -23,6 +24,7 @@ const GLOBAL_THEME_KEY = 'lastThemeMode';
 @Injectable({ providedIn: 'root' })
 export class TenantService {
   private readonly document = inject(DOCUMENT);
+  private readonly title = inject(Title);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly http = inject(HttpClient);
   private readonly _config = signal<TenantConfig | null>(null);
@@ -91,6 +93,11 @@ export class TenantService {
       false,
     );
     this.applyCssVariables(config);
+
+    // Browser tab shows the salon name instead of the app's build name.
+    if (config.name?.trim()) {
+      this.title.setTitle(config.name.trim());
+    }
 
     if (config.fontFamily) {
       this.loadGoogleFont(config.fontFamily);

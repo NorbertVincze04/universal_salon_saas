@@ -12,6 +12,7 @@ import {
   ActionButtonComponent,
   ActionConfig,
 } from '../../../shared/components/action-button/action-button.component';
+import { AuthShellComponent } from '../../../shared/components/auth-shell/auth-shell.component';
 import { AuthService } from '../../services/auth.service';
 import { TenantService } from '../../services/tenant.service';
 
@@ -19,6 +20,7 @@ import { TenantService } from '../../services/tenant.service';
   selector: 'app-register',
   standalone: true,
   imports: [
+    AuthShellComponent,
     CommonModule,
     ReactiveFormsModule,
     ActionButtonComponent,

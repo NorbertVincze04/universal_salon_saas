@@ -1,3 +1,4 @@
+<app-auth-shell>
 <div class="register-container" [style]="tenantStyles()">
   <button
     type="button"
@@ -51,6 +52,7 @@
     }
   </button>
   <h2>Create Account</h2>
+  <p class="auth-subtitle">Book faster and keep track of every visit.</p>
   <form [formGroup]="signUpForm" (ngSubmit)="onRegister()">
     <div class="form-group">
       <label for="fullName">Full name</label>
@@ -208,3 +210,4 @@
     <a routerLink="/login" class="register-link">Already registered? Sign in</a>
   </div>
 </div>
+</app-auth-shell>

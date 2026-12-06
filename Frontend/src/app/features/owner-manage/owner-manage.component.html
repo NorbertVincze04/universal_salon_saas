@@ -152,14 +152,27 @@
               @for (user of filteredUsers(); track user.id) {
                 <tr>
                   <td>
-                    <strong>{{ user.fullName }}</strong>
-                    <span>{{ user.email }}</span>
-                    @if (user.phoneNumber) {
-                      <span>{{ user.phoneNumber }}</span>
-                    }
+                    <div class="user-cell">
+                      <span class="user-avatar" aria-hidden="true">{{
+                        initials(user.fullName)
+                      }}</span>
+                      <div>
+                        <strong>{{ user.fullName }}</strong>
+                        <span>{{ user.email }}</span>
+                        @if (user.phoneNumber) {
+                          <span>{{ user.phoneNumber }}</span>
+                        }
+                      </div>
+                    </div>
                   </td>
                   <td>
-                    <span class="role-list">{{ user.roles.join(" / ") }}</span>
+                    <span class="role-list">
+                      @for (role of user.roles; track role) {
+                        <span class="role-chip" [class.is-barber]="role === 'BARBER'">{{
+                          role.toLowerCase()
+                        }}</span>
+                      }
+                    </span>
                   </td>
                   <td>
                     <app-action-button

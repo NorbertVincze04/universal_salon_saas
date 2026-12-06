@@ -110,6 +110,16 @@ export class OwnerManageComponent {
     });
   }
 
+  // "Mihai Ionescu" -> "MI", for the avatar next to each team member.
+  protected initials(name: string): string {
+    const parts = (name || '?').trim().split(/\s+/).filter(Boolean);
+    const letters =
+      parts.length > 1
+        ? parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
+        : (parts[0] || '?').charAt(0);
+    return letters.toUpperCase();
+  }
+
   protected isBarber(user: ManagementUser): boolean {
     return user.roles.includes('BARBER');
   }

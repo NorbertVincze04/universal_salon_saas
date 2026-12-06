@@ -152,3 +152,11 @@
 .empty-reviews p {
   margin-bottom: 1rem;
 }
+
+/* On wide screens show exactly three whole cards per view, so the carousel
+   never cuts a card in half at the edge; the rest scroll in. */
+@media (min-width: 1024px) {
+  .review-card {
+    flex-basis: calc((100% - 3rem) / 3);
+  }
+}

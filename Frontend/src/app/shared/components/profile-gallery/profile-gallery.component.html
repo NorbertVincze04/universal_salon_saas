@@ -39,7 +39,7 @@
               <img [src]="profile.imageUrl" [alt]="profile.name" loading="lazy" />
             } @else {
               <div class="card-placeholder" aria-hidden="true">
-                {{ (profile.name || "?").charAt(0) }}
+                <span class="monogram">{{ initials(profile.name) }}</span>
               </div>
             }
             <div class="card-overlay">

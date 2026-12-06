@@ -1,0 +1,208 @@
+:host {
+  display: block;
+}
+
+.auth-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--theme-bg);
+}
+
+/* ---- Brand panel (desktop only) ------------------------------------- */
+
+.brand-panel {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--tenant-primary) 55%, #0b0f19),
+    #0b0f19
+  );
+}
+
+.brand-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  animation: brand-zoom 18s ease-out forwards;
+}
+
+.brand-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 10, 16, 0.35) 0%,
+      rgba(8, 10, 16, 0.55) 45%,
+      rgba(8, 10, 16, 0.92) 100%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--tenant-primary) 35%, transparent),
+      transparent 60%
+    );
+}
+
+.brand-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: clamp(2rem, 4vw, 3.5rem);
+}
+
+.brand-name,
+.mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  text-decoration: none;
+  font-family: var(--tenant-font-secondary, var(--tenant-font, inherit));
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand-name {
+  color: #fff;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: var(--tenant-primary);
+  color: var(--tenant-primary-contrast, #fff);
+  font-family: var(--tenant-font, inherit);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px
+    color-mix(in srgb, var(--tenant-primary) 35%, transparent);
+}
+
+.brand-logo {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.brand-copy {
+  max-width: 30rem;
+}
+
+.brand-copy h1 {
+  font-family: var(--tenant-font-secondary, var(--tenant-font, inherit)),
+    Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.1;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.brand-copy ul {
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.75rem;
+}
+
+.brand-copy li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.brand-copy li svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 0.3rem;
+  border-radius: 50%;
+  color: var(--tenant-primary);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brand-foot {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---- Form panel ------------------------------------------------------ */
+
+.auth-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(
+      60rem 30rem at 100% 0%,
+      color-mix(in srgb, var(--tenant-primary) 10%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 24rem at 0% 100%,
+      color-mix(in srgb, var(--tenant-secondary) 8%, transparent),
+      transparent 70%
+    ),
+    var(--theme-bg);
+}
+
+.mobile-brand {
+  color: var(--theme-text);
+}
+
+@media (min-width: 960px) {
+  .auth-shell {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+
+  .brand-panel {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .mobile-brand {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 3rem 2rem;
+  }
+}
+
+@keyframes brand-zoom {
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-image {
+    animation: none;
+    transform: none;
+  }
+}

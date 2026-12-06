@@ -134,3 +134,30 @@ body {
     font-size: max(16px, 1em) !important;
   }
 }
+
+/* ---- Interaction polish ------------------------------------------- */
+
+::selection {
+  background: color-mix(in srgb, var(--tenant-primary) 30%, transparent);
+}
+
+/* Consistent keyboard focus ring; :where() keeps specificity at zero so
+   any component-level focus style still wins. */
+:where(a, button, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--tenant-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

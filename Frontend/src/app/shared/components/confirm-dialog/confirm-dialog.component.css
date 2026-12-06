@@ -94,3 +94,10 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+/* The final confirm of a destructive action stays solid red. */
+.modal-footer app-action-button ::ng-deep .btn-danger {
+  background-color: var(--theme-danger, #dc2626);
+  border-color: var(--theme-danger, #dc2626);
+  color: #ffffff;
+}

@@ -1,3 +1,4 @@
+<app-auth-shell>
 <div class="sign-in-container" [style]="tenantStyles()">
   <button
     type="button"
@@ -50,7 +51,8 @@
       </svg>
     }
   </button>
-  <h2>Sign In</h2>
+  <h2>Welcome back</h2>
+  <p class="auth-subtitle">Sign in to book and manage your appointments.</p>
   <form [formGroup]="signInForm" (ngSubmit)="onSignIn()">
     <div class="form-group">
       <label for="email">Email</label>
@@ -95,3 +97,4 @@
     <a routerLink="/home" class="register-link">Continue without an account.</a>
   </div>
 </div>
+</app-auth-shell>

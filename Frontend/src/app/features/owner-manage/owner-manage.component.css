@@ -284,8 +284,50 @@ td span {
 }
 
 .role-list {
-  color: var(--theme-text);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+td .role-chip {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface-alt);
+  color: var(--theme-text-soft);
+  font-size: 0.74rem;
   font-weight: 600;
+  text-transform: capitalize;
+}
+
+td .role-chip.is-barber {
+  border-color: color-mix(in srgb, var(--tenant-primary) 40%, transparent);
+  background: color-mix(in srgb, var(--tenant-primary) 12%, transparent);
+  color: var(--tenant-primary);
+}
+
+.user-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+td .user-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tenant-primary) 16%, var(--theme-surface-alt));
+  border: 1px solid color-mix(in srgb, var(--tenant-primary) 30%, transparent);
+  color: var(--tenant-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
 .note-cell {

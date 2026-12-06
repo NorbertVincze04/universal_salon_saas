@@ -13,6 +13,7 @@ import {
   ActionButtonComponent,
   ActionConfig,
 } from '../../../shared/components/action-button/action-button.component';
+import { AuthShellComponent } from '../../../shared/components/auth-shell/auth-shell.component';
 import { AuthService } from '../../services/auth.service';
 import { TenantService } from '../../services/tenant.service';
 
@@ -35,6 +36,7 @@ function passwordsMatchValidator(
   selector: 'app-forgot-password',
   standalone: true,
   imports: [
+    AuthShellComponent,
     ActionButtonComponent,
     ReactiveFormsModule,
     CommonModule,

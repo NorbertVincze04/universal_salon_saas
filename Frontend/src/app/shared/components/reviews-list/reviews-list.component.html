@@ -17,7 +17,9 @@
             }
           </div>
           @if (review.date) {
-            <time class="review-date">{{ review.date }}</time>
+            <time class="review-date" [attr.datetime]="review.date">{{
+              formatDate(review.date)
+            }}</time>
           }
         </div>
 

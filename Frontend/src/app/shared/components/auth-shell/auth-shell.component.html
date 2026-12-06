@@ -1,0 +1,53 @@
+<div class="auth-shell">
+  <aside class="brand-panel" aria-hidden="true">
+    @if (imageUrl()) {
+      <img class="brand-image" [src]="imageUrl()" alt="" />
+    }
+    <div class="brand-overlay"></div>
+
+    <div class="brand-content">
+      <a class="brand-name" routerLink="/home" tabindex="-1">
+        @if (logoUrl()) {
+          <img class="brand-logo" [src]="logoUrl()" alt="" />
+        } @else {
+          <span class="brand-mark">{{ monogram() }}</span>
+        }
+        <span>{{ salonName() }}</span>
+      </a>
+
+      <div class="brand-copy">
+        @if (tagline()) {
+          <h1>{{ tagline() }}</h1>
+        }
+        @if (highlights().length) {
+          <ul>
+            @for (item of highlights(); track item) {
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                  stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <p class="brand-foot">&copy; {{ year }} {{ salonName() }}</p>
+    </div>
+  </aside>
+
+  <main class="auth-panel">
+    <a class="mobile-brand" routerLink="/home">
+      @if (logoUrl()) {
+        <img class="brand-logo" [src]="logoUrl()" alt="" />
+      } @else {
+        <span class="brand-mark">{{ monogram() }}</span>
+      }
+      <span>{{ salonName() }}</span>
+    </a>
+    <ng-content></ng-content>
+  </main>
+</div>
